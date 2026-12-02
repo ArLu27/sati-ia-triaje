@@ -1,0 +1,121 @@
+sintomas,nivel,sintomas_procesados
+me duele mucho el pecho y se me va el dolor al brazo izquierdo,1,me duele mucho el pecho y se me va el dolor al brazo izquierdo
+dolor fuerte en el pecho opresivo siento que me falta el aire,1,dolor fuerte en el pecho opresivo siento que me falta el aire
+no puedo respirar siento que me ahogo y tengo labios morados,1,no_puedo no_respirar no_siento que me falta aire y tengo labios morados
+dificultad extrema para respirar me estoy asfixiando,1,dificultad extrema para respirar me estoy asfixiando
+mi familiar se desmayo y no responde ni despierta,1,mi familiar se inconsciente y no_responde no_despierta
+perdida de conciencia esta inconsciente y no reacciona,1,perdida de conciencia esta inconsciente y no_reacciona
+esta convulsionando muy fuerte y no para,1,esta convulsionando muy fuerte y no_para
+ataque de convulsiones con perdida del conocimiento,1,ataque de convulsiones con perdida del conocimiento
+tuvo un accidente y esta sangrando mucho sin parar,1,tuvo un accidente y esta hemorragia mucho no_parar
+hemorragia abundante no deja de salir sangre de la herida,1,hemorragia abundante no_deja no_de no_salir sangre de la herida
+dolor opresivo en el pecho con sudoracion fria y mareo,1,dolor opresivo en el pecho con sudoracion fria y mareo
+se le enchueco la cara y no puede hablar ni mover un brazo,1,se le enchueco la cara y no_puede no_hablar no_mover no_un no_brazo
+paralisis facial repentina no puede mover la mitad del cuerpo,1,paralisis facial repentina no_puede no_mover no_la mitad del cuerpo
+perdida brusca de la conciencia y pulso muy debil,1,perdida brusca de la conciencia y pulso muy debil
+herida profunda con hemorragia severa,1,herida profunda con hemorragia severa
+dificultad grave para respirar silbidos en el pecho y ahogo,1,dificultad grave para respirar silbidos en el pecho y falta aire
+tomo pastillas de mas por sobredosis y esta inconsciente,1,tomo pastillas de por sobredosis y esta inconsciente
+quemadura muy grande y grave en todo el pecho y cara,1,quemadura muy grande y grave en todo el pecho y cara
+dolor de pecho intolerable siento que me muero,1,dolor de pecho intolerable siento que me muero
+no reacciona a ningun estimulo esta inconsciente en el suelo,1,no_reacciona no_a no_ningun estimulo esta inconsciente en el suelo
+asfixia por atragantamiento no le entra nada de aire,1,falta aire por atragantamiento no_le no_entra no_nada de aire
+dolor agudo en el centro del pecho con falta de aire,1,dolor agudo en el centro del pecho con falta de aire
+sangrado masivo despues de una caida fuerte,1,hemorragia masivo despues de una caida fuerte
+me duele el pecho intensamente y me falta el aire al respirar,1,me duele el pecho intensamente y me falta el aire al respirar
+tengo fiebre muy alta de 40 grados que no baja con nada,2,tengo fiebre muy alta de 40 grados que no_baja no_con no_nada
+calentura de 40 grados con escalofrios intensos y debilidad,2,fiebre de 40 grados con fiebre intensos y debilidad
+dolor abdominal muy fuerte del lado derecho con vomito,2,dolor abdominal muy fuerte del lado derecho con vomito
+dolor intenso en el abdomen bajo con nausea y fiebre alta,2,dolor intenso en el abdomen bajo con vomito y fiebre alta
+me corte profundo con un cuchillo y sangra bastante,2,me corte profundo con un cuchillo y sangra bastante
+herida cortante profunda en la mano con mucho sangrado,2,herida cortante profunda en la mano con mucho hemorragia
+tengo la presion altisima y me duele mucho la cabeza con luces,2,tengo la hipertension altisima y me duele mucho la cabeza con luces
+presion arterial muy elevada con dolor de cabeza intenso y vision borrosa,2,hipertension arterial muy elevada con dolor de cabeza intenso y vision borrosa
+vomito con sangre y me siento muy debil y mareado,2,vomito con sangre y me siento muy debil y mareado
+estoy vomitando sangre oscura y tengo dolor de estomago fuerte,2,estoy vomitando sangre oscura y tengo dolor de estomago fuerte
+me cai de las escaleras y creo que me fracture la pierna,2,me cai de las escaleras y creo que me fracture la pierna
+caida fuerte con posible fractura y deformidad en el brazo,2,caida fuerte con posible fractura y deformidad en el brazo
+reaccion alergica me salen ronchas y se me hincha la lengua,2,reaccion alergica me salen alergia y se me hincha la lengua
+alergia severa con hinchazon en la cara y garganta,2,alergia severa con inflamacion en la cara y garganta
+dolor de cabeza repentino e insoportable el peor de mi vida,2,dolor de cabeza repentino e insoportable el peor de mi vida
+embarazada con sangrado vaginal y dolor fuerte en el vientre,2,embarazada con hemorragia vaginal y dolor fuerte en el abdomen
+niño con calentura alta de 39.8 grados y muy decaido,2,nino con fiebre alta de 39 8 grados y muy decaido
+me falta el aire al caminar unos pasos y tengo crisis de asma,2,me falta el aire al caminar unos pasos y tengo crisis de asma
+dolor intenso en el costado y al orinar con fiebre alta,2,dolor intenso en el costado y al orinar con fiebre alta
+golpe fuerte en la cabeza con mareo y ganas de vomitar,2,golpe fuerte en la cabeza con mareo y ganas de vomitar
+azucar muy alta me siento mareado y con mucha sed,2,azucar muy alta me siento mareado y con mucha sed
+fractura expuesta o hueso salido tras accidente,2,fractura expuesta o hueso salido tras accidente
+dolor de estomago insoportable nivel 9 con sudoracion,2,dolor de estomago insoportable nivel 9 con sudoracion
+fiebre de 39.5 grados con dolor fuerte de cabeza y cuello rigido,2,fiebre de 39 5 grados con dolor fuerte de cabeza y cuello rigido
+tengo fiebre de 38.5 desde ayer y dolor de cuerpo,3,tengo fiebre de 38 5 desde ayer y dolor de cuerpo
+calentura moderada de 38.3 grados con malestar general,3,fiebre moderada de 38 3 grados con malestar general
+me duele el estomago con diarrea y vomito varias veces,3,me duele el estomago con diarrea y vomito varias veces
+dolor abdominal moderado con vomito y diarrea desde ayer,3,dolor abdominal moderado con vomito y diarrea desde ayer
+me torci el tobillo se hincho y me duele al pisar,3,me torci el tobillo se hincho y me duele al pisar
+torcedura de pie con inflamacion y dolor al caminar,3,torcedura de pie con inflamacion y dolor al caminar
+dolor de oido muy molesto con algo de calentura,3,dolor de oido muy dolor con algo de fiebre
+infeccion en el oido con punzadas y fiebre leve,3,infeccion en el oido con dolor y fiebre leve
+tengo infeccion en la garganta me cuesta tragar y tengo fiebre,3,tengo infeccion en la garganta me cuesta tragar y tengo fiebre
+dolor fuerte de garganta con placas y temperatura de 38,3,dolor fuerte de garganta con placas y fiebre de 38
+ardor al orinar y dolor en la parte baja del abdomen,3,dolor al orinar y dolor en la parte baja del abdomen
+infeccion urinaria con dolor al orinar y frecuencia,3,infeccion urinaria con dolor al orinar y frecuencia
+tos fuerte con flemas verdes y cansancio desde hace dias,3,tos fuerte con flemas verdes y cansancio desde hace dias
+me subio la presion 150 sobre 95 y me zumba el oido,3,me subio la hipertension 150 sobre 95 y me zumba el oido
+dolor de muela intenso con la mejilla inflamada,3,dolor de muela intenso con la mejilla inflamacion
+infeccion dental con hinchazon en la cara y dolor,3,infeccion dental con inflamacion en la cara y dolor
+sarpullido en todo el cuerpo con mucha comezon,3,sarpullido en todo el cuerpo con mucha comezon
+nauseas constantes y dolor en la boca del estomago,3,vomito constantes y dolor en la boca del estomago
+cortada mediana que necesita puntadas pero no sangra mucho,3,cortada mediana que necesita puntadas no_sangra no_mucho
+dolor de espalda baja que baja hacia la pierna,3,dolor de espalda baja que baja hacia la pierna
+migrana fuerte con molestia a la luz y nauseas,3,migrana fuerte con dolor a la luz y vomito
+deshidratacion leve por diarrea desde la mañana,3,deshidratacion leve por diarrea desde la manana
+no me duele el pecho pero tengo fiebre de 38 y mucho vomito,3,no_me no_duele no_el pecho tengo fiebre de 38 y mucho vomito
+colico abdominal moderado con vomito desde hace horas,3,dolor abdominal moderado con vomito desde hace horas
+tengo gripa congestion nasal y estornudos desde ayer,4,tengo resfriado congestion nasal y estornudos desde ayer
+resfriado leve con escurrimiento nasal y estornudos,4,resfriado leve con congestion nasal y estornudos
+me duele un poco la garganta pero no tengo fiebre,4,me duele un poco la garganta no_tengo no_fiebre
+molestia leve en la garganta sin calentura ni tos,4,dolor leve en la garganta no_fiebre no_tos
+tengo tos seca leve sin dificultad para respirar,4,tengo tos seca leve no_dificultad no_para no_respirar
+tos ligera desde hace dos dias sin fiebre,4,tos ligera desde hace dos dias no_fiebre
+me duele la cabeza leve por estres o cansancio,4,me duele la cabeza leve por estres o cansancio
+dolor de cabeza ligero sin otros sintomas,4,dolor de cabeza ligero no_otros no_sintomas
+tengo un sarpullido pequeño en el brazo,4,tengo un sarpullido pequeno en el brazo
+ronchas pequeñas en la piel sin falta de aire,4,alergia pequenas en la piel no_falta no_de no_aire
+me siento cansado y con cuerpo cortado leve,4,me siento cansado y con cuerpo cortado leve
+dolor muscular en el hombro despues de cargar cosas,4,dolor muscular en el hombro despues de cargar cosas
+dolor muscular leve en la espalda por hacer ejercicio,4,dolor muscular leve en la espalda por hacer ejercicio
+tengo agruras y acidez despues de comer,4,tengo acidez y acidez despues de comer
+acidez estomacal leve sin vomito ni fiebre,4,acidez estomacal leve no_vomito no_fiebre
+me pico un insecto y tengo hinchazon local pequeña,4,me pico un insecto y tengo inflamacion local pequena
+ojo rojo con lagañas desde hoy en la mañana,4,ojo rojo con laganas desde hoy en la manana
+conjuntivitis leve con comezon en el ojo,4,conjuntivitis leve con comezon en el ojo
+dolor leve de cuello por dormir chueco,4,dolor leve de cuello por dormir torcedura
+estrenimiento desde hace tres dias sin dolor fuerte,4,estrenimiento desde hace tres dias no_dolor no_fuerte
+raspon superficial en la rodilla sin sangrado,4,raspon superficial en la rodilla no_hemorragia
+molestia leve en el oido sin fiebre,4,dolor leve en el oido no_fiebre
+resfriado comun con escurrimiento nasal y cuerpo cortado,4,resfriado comun con congestion nasal y cuerpo cortado
+no me duele el pecho ni tengo fiebre solo tengo tos leve y gripa,4,no_me no_duele no_el pecho no_tengo no_fiebre tengo tos leve y resfriado
+vengo por mi receta mensual para la presion,5,vengo por mi receta mensual para la hipertension
+renovacion de receta medica de control mensual,5,renovacion de receta medica de control mensual
+necesito un certificado medico para la escuela o trabajo,5,necesito un certificado medico para la escuela o trabajo
+solicito certificado de salud para tramite escolar,5,solicito certificado de salud para tramite escolar
+quiero revision general de rutina y checar mis analisis,5,quiero revision general de rutina y checar mis analisis
+chequeo medico general de rutina sin sintomas,5,chequeo medico general de rutina no_sintomas
+vengo a que me retiren unos puntos de hace diez dias,5,vengo a que me retiren unos puntos de hace diez dias
+retiro de suturas programado sin infeccion,5,retiro de suturas programado no_infeccion
+solicito orientacion sobre planificacion familiar,5,solicito orientacion sobre planificacion familiar
+vengo por mi medicamento de control de diabetes,5,vengo por mi medicamento de control de diabetes
+consulta de control cronico para surtir receta,5,consulta de control cronico para surtir receta
+quiero aplicarme una vacuna de refuerzo,5,quiero aplicarme una vacuna de refuerzo
+aplicacion de vacuna preventiva de rutina,5,aplicacion de vacuna preventiva de rutina
+revision de control de peso y nutricion,5,revision de control de peso y nutricion
+traigo resultados de laboratorio para que los vea el doctor,5,traigo resultados de laboratorio para que los vea el doctor
+revision de estudios clinicos y analisis de sangre,5,revision de estudios clinicos y analisis de sangre
+constancia de buena salud para tramite laboral,5,constancia de buena salud para tramite laboral
+consulta de seguimiento sin sintomas nuevos,5,consulta de seguimiento no_sintomas no_nuevos
+cambio de vendaje programado en consulta externa,5,cambio de vendaje programado en consulta externa
+pase a especialidad o referencia medica,5,pase a especialidad o referencia medica
+chequeo preventivo anual de salud,5,chequeo preventivo anual de salud
+duda sobre como tomar mis vitaminas y suplementos,5,duda sobre como tomar mis vitaminas y suplementos
+no tengo ningun sintoma solo vengo por certificado medico,5,no_tengo no_ningun no_sintoma vengo por certificado medico
+consulta administrativa para firma de formato medico,5,consulta administrativa para firma de formato medico

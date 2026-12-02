@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sati IA | Sistema de Triaje Clínico Inteligente</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; }
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white; padding: 1.2rem 2rem; display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 1.4rem; }
+        header span { font-size: 0.85rem; opacity: 0.9; display: block; }
+        .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .tab-btn {
+            background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+            color: white; padding: 0.6rem 1.1rem; border-radius: 8px; cursor: pointer;
+            font-weight: 600; transition: 0.2s; font-size: 0.9rem;
+        }
+        .tab-btn.active { background: white; color: var(--primary-dark); }
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+        .view { display: none; }
+        .view.active { display: block; }
+        .card {
+            background: var(--card); border-radius: 12px; padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+        .patient-bar {
+            display: grid; grid-template-columns: 2fr 1fr auto; gap: 1rem;
+            margin-bottom: 1rem; align-items: end;
+        }
+        @media (max-width: 680px) { .patient-bar { grid-template-columns: 1fr; } }
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--muted); }
+        input {
+            width: 100%; padding: 0.75rem; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 0.95rem; outline: none;
+        }
+        input:focus { border-color: var(--primary); }
+        .btn-reset {
+            background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1;
+            padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem;
+            font-weight: 600; cursor: pointer; transition: 0.2s; white-space: nowrap;
+        }
+        .btn-reset:hover { background: #e2e8f0; color: #0f172a; }
+        .chat-input-row { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+        .btn-primary {
+            background: var(--primary); color: white; border: none; padding: 0.75rem 1.3rem;
+            border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+            white-space: nowrap; transition: 0.2s;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+        .btn-mic {
+            background: #e2e8f0; color: #1e293b; border: none; padding: 0.75rem 1rem;
+            border-radius: 8px; font-size: 1.1rem; cursor: pointer; transition: 0.2s;
+        }
+        .btn-mic.grabando { background: #dc2626; color: white; animation: pulso 1.2s infinite; }
+        @keyframes pulso { 0% { transform: scale(1); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        .chat-box {
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+            padding: 1rem; height: 340px; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1rem;
+        }
+        .msg { padding: 0.85rem 1rem; border-radius: 10px; max-width: 82%; line-height: 1.45; font-size: 0.95rem; overflow-wrap: anywhere; }
+        .msg.bot { background: white; border: 1px solid var(--border); align-self: flex-start; }
+        .msg.user { background: var(--primary); color: white; align-self: flex-end; }
+        .msg.error { background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; align-self: flex-start; }
+        .msg.alerta { background: #fef2f2; border: 2px solid #dc2626; color: #991b1b; align-self: flex-start; font-weight: 600; }
+        .badge {
+            display: inline-block; padding: 0.3rem 0.7rem; border-radius: 999px;
+            color: white; font-size: 0.8rem; font-weight: 700;
+        }
+        .chip {
+            display: inline-block; padding: 0.15rem 0.5rem; border-radius: 6px; font-size: 0.72rem;
+            font-weight: 700; background: #fef3c7; color: #92400e; margin-left: 4px;
+        }
+        .result-card {
+            margin-top: 0.7rem; padding: 0.9rem; border-radius: 8px; background: #f8fafc;
+            border-left: 5px solid var(--primary);
+        }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+        .stat-box { background: white; padding: 1rem; border-radius: 10px; border: 1px solid var(--border); text-align: center; }
+        .stat-box h3 { font-size: 1.8rem; color: var(--primary-dark); }
+        .stat-box p { font-size: 0.85rem; color: var(--muted); }
+        #alertaCritica {
+            display: none; background: #dc2626; color: white; padding: 0.9rem 1.2rem;
+            border-radius: 10px; margin-bottom: 1.2rem; font-weight: 700;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.85rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: top; }
+        th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+        tr.vencido td { background: #fef2f2; }
+        .btn-attend {
+            background: #e2e8f0; color: #334155; border: none; padding: 0.4rem 0.8rem;
+            border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.8rem;
+        }
+        .btn-attend:hover { background: #cbd5e1; }
+        .disclaimer { font-size: 0.8rem; color: var(--muted); text-align: center; margin-top: 1rem; }
+        .estado-cola { font-size: 0.8rem; color: var(--muted); margin-top: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>🌳 Sati IA <span>Asistente Conversacional y por Voz de Triaje Médico</span></h1>
+    </div>
+    <div class="tabs">
+        <button class="tab-btn" id="btnVozToggle" onclick="alternarVoz()">🔊 Voz IA: Activada</button>
+        <button class="tab-btn active" onclick="cambiarVista('paciente', this)">💬 Portal del Paciente</button>
+        <button class="tab-btn" onclick="cambiarVista('enfermeria', this)">🩺 Panel de Enfermería</button>
+    </div>
+</header>
+
+<div class="container">
+    <div id="vista-paciente" class="view active">
+        <div class="card">
+            <div class="patient-bar">
+                <div>
+                    <label for="nombre">Nombre completo del paciente</label>
+                    <input type="text" id="nombre" maxlength="80" placeholder="Ej. Ana Sofía Ramírez">
+                </div>
+                <div>
+                    <label for="edad">Edad (años) — obligatoria</label>
+                    <input type="number" id="edad" min="0" max="120" placeholder="Ej. 28">
+                </div>
+                <div>
+                    <button class="btn-reset" onclick="nuevoPaciente()" title="Limpiar chat para atender al siguiente paciente">🔄 Nuevo Paciente</button>
+                </div>
+            </div>
+
+            <div class="chat-box" id="chatBox" role="log" aria-live="polite">
+                <div class="msg bot">
+                    👋 Hola, soy <strong>Sati</strong>. Puedes escribir tus síntomas o presionar el botón del micrófono 🎤 para hablar conmigo.
+                    Si es una emergencia, avisa de inmediato al personal.
+                </div>
+            </div>
+
+            <div class="chat-input-row">
+                <button class="btn-mic" id="btnMic" title="Hablar por micrófono" onclick="iniciarDictado()">🎤</button>
+                <input type="text" id="mensajeInput" maxlength="1000" placeholder="Escribe o dicta tus síntomas aquí..." onkeypress="if(event.key==='Enter') enviarMensaje()">
+                <button class="btn-primary" id="btnEnviar" onclick="enviarMensaje()">Enviar</button>
+            </div>
+            <p class="disclaimer" id="estadoMic">Sistema académico inspirado en la escala de Manchester. La clasificación es orientativa: siempre la revisa el personal de salud.</p>
+        </div>
+    </div>
+
+    <div id="vista-enfermeria" class="view">
+        <div id="alertaCritica" role="alert"></div>
+        <div class="stats">
+            <div class="stat-box"><h3 id="statTotal">0</h3><p>Pacientes en espera</p></div>
+            <div class="stat-box"><h3 id="statCriticos" style="color: #dc2626;">0</h3><p>Prioridad Alta (Rojo / Naranja)</p></div>
+            <div class="stat-box"><h3 id="statEstables" style="color: #16a34a;">0</h3><p>Prioridad Estable (Verde / Azul)</p></div>
+        </div>
+
+        <div class="card" style="overflow-x: auto;">
+            <h2 style="margin-bottom: 1rem; font-size: 1.15rem;">Cola de Atención Priorizada</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Turno</th>
+                        <th>Hora / Espera</th>
+                        <th>Paciente</th>
+                        <th>Resumen Clínico</th>
+                        <th>Nivel Manchester</th>
+                        <th>Certeza</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCola"></tbody>
+            </table>
+            <p class="estado-cola" id="estadoCola"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    let sessionActual = null;
+    let vozActiva = true;
+    let vistaActual = 'paciente';
+    let enviando = false;
+    let tokenPersonal = sessionStorage.getItem('triajeToken') || '';
+    const TEXTO_PIE = 'Sistema académico inspirado en la escala de Manchester. La clasificación es orientativa: siempre la revisa el personal de salud.';
+
+    // ---------- Seguridad: todo texto que venga de personas o del servidor se escapa antes de ir a innerHTML
+    const esc = s => String(s ?? '').replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const conNegritas = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+    function agregarMensaje(clase, html) {
+        const chatBox = document.getElementById('chatBox');
+        const div = document.createElement('div');
+        div.className = 'msg ' + clase;
+        div.innerHTML = html;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function nuevoPaciente() {
+        sessionActual = null;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        document.getElementById('nombre').value = '';
+        document.getElementById('edad').value = '';
+        document.getElementById('mensajeInput').value = '';
+        document.getElementById('chatBox').innerHTML = '';
+        agregarMensaje('bot', '👋 Hola, soy <strong>Sati</strong>. Listo para el siguiente paciente: escribe tus síntomas o presiona el micrófono 🎤.');
+        document.getElementById('nombre').focus();
+    }
+
+    function alternarVoz() {
+        vozActiva = !vozActiva;
+        document.getElementById('btnVozToggle').textContent = vozActiva ? '🔊 Voz IA: Activada' : '🔇 Voz IA: Silenciada';
+        if (!vozActiva && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function hablarTexto(texto) {
+        if (!vozActiva || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const limpio = texto.replace(/\*\*/g, '').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '');
+        const locucion = new SpeechSynthesisUtterance(limpio);
+        locucion.lang = 'es-MX';
+        locucion.rate = 1.03;
+        const voces = window.speechSynthesis.getVoices();
+        const vozEs = voces.find(v => v.lang.includes('es-MX')) || voces.find(v => v.lang.includes('es-US')) || voces.find(v => v.lang.startsWith('es'));
+        if (vozEs) locucion.voice = vozEs;
+        window.speechSynthesis.speak(locucion);
+    }
+
+    function iniciarDictado() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert('Tu navegador no soporta reconocimiento de voz. Usa Edge, Chrome o Safari.');
+            return;
+        }
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'es-MX';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        const btnMic = document.getElementById('btnMic');
+        const estadoMic = document.getElementById('estadoMic');
+
+        recognition.onstart = () => {
+            btnMic.classList.add('grabando');
+            estadoMic.textContent = '🎙️ Escuchando... habla claramente sobre tus síntomas.';
+            estadoMic.style.color = '#dc2626';
+        };
+        recognition.onresult = (event) => {
+            document.getElementById('mensajeInput').value = event.results[0][0].transcript;
+            enviarMensaje(); // el texto reconocido queda visible en el chat para que el paciente lo verifique
+        };
+        recognition.onerror = (event) => {
+            estadoMic.textContent = 'No se pudo captar audio (' + event.error + '). Verifica los permisos del micrófono o escribe tu mensaje.';
+            estadoMic.style.color = '#dc2626';
+        };
+        recognition.onend = () => {
+            btnMic.classList.remove('grabando');
+            setTimeout(() => { estadoMic.textContent = TEXTO_PIE; estadoMic.style.color = '#64748b'; }, 3000);
+        };
+        recognition.start();
+    }
+
+    function cambiarVista(vista, btn) {
+        vistaActual = vista;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('vista-' + vista).classList.add('active');
+        btn.classList.add('active');
+        if (vista === 'enfermeria') cargarCola();
+    }
+
+    async function enviarMensaje() {
+        if (enviando) return;
+        const input = document.getElementById('mensajeInput');
+        const mensaje = input.value.trim();
+        if (!mensaje) return;
+
+        // Edad obligatoria: 0 es válido (lactantes). Antes "0" se convertía en 28.
+        const edad = parseInt(document.getElementById('edad').value, 10);
+        if (isNaN(edad) || edad < 0 || edad > 120) {
+            agregarMensaje('error', 'Por favor indica la edad del paciente (de 0 a 120 años) antes de continuar.');
+            document.getElementById('edad').focus();
+            return;
+        }
+        const nombre = document.getElementById('nombre').value.trim() || 'Paciente';
+
+        agregarMensaje('user', esc(mensaje));
+        input.value = '';
+        enviando = true;
+        const btn = document.getElementById('btnEnviar');
+        btn.disabled = true;
+
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_id: sessionActual, nombre, edad, mensaje })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(typeof data.detail === 'string' ? data.detail
+                    : 'Revisa los datos: edad de 0 a 120 años y mensaje de hasta 1000 caracteres.');
+            }
+
+            if (data.estado === 'preguntando') {
+                sessionActual = data.session_id;
+                agregarMensaje(data.alerta_personal ? 'alerta' : 'bot', conNegritas(data.respuesta_ia));
+                hablarTexto(data.respuesta_ia);
+            } else if (data.estado === 'completado') {
+                sessionActual = null;
+                const reg = data.registro;
+                const c = reg.clasificacion;
+                const certeza = reg.certeza ? `Certeza: ${esc(reg.certeza)}` : '';
+                const revision = reg.requiere_revision ? '<span class="chip">Revisión por personal</span>' : '';
+                const urgente = reg.nivel <= 2
+                    ? '<p style="margin-top:8px;font-weight:700;color:#b91c1c;">Avisa al personal de enfermería ahora mismo.</p>' : '';
+                agregarMensaje('bot', `
+                    <span class="badge" style="background:${esc(c.hex)}">${esc(c.nombre)}</span>
+                    <strong style="margin-left:8px;">Turno asignado: ${esc(reg.turno)}</strong>${revision}
+                    <div class="result-card" style="border-left-color:${esc(c.hex)}">
+                        <p>${conNegritas(data.respuesta_ia)}</p>${urgente}
+                        <small style="color:#64748b; display:block; margin-top:6px;">
+                            ${certeza}${certeza ? ' • ' : ''}Registrado en el Panel de Enfermería
+                        </small>
+                    </div>`);
+                hablarTexto(`Turno ${reg.turno} asignado. ${data.respuesta_ia}`);
+            } else {
+                // error_tecnico u otro estado: se muestra el mensaje y se conserva la sesión
+                if (data.session_id) sessionActual = data.session_id;
+                agregarMensaje('error', conNegritas(data.respuesta_ia || 'Ocurrió un problema. Acércate al módulo de enfermería.'));
+                hablarTexto(data.respuesta_ia || '');
+            }
+        } catch (err) {
+            agregarMensaje('error', 'No se pudo enviar tu mensaje: ' + esc(err.message) +
+                '. Si es una emergencia, avisa al personal de inmediato.');
+        } finally {
+            enviando = false;
+            btn.disabled = false;
+            input.focus();
+        }
+    }
+
+    // ---------- Panel de enfermería
+    async function apiPersonal(url, opciones = {}) {
+        const conToken = t => ({ ...opciones, headers: { ...(opciones.headers || {}), ...(t ? { 'X-Staff-Token': t } : {}) } });
+        let res = await fetch(url, conToken(tokenPersonal));
+        if (res.status === 401) {
+            const t = prompt('Panel de enfermería: ingresa la clave del personal');
+            if (!t) return res;
+            res = await fetch(url, conToken(t));
+            if (res.status === 401) {
+                tokenPersonal = '';
+                sessionStorage.removeItem('triajeToken');
+            } else {
+                tokenPersonal = t;
+                sessionStorage.setItem('triajeToken', t); // solo dura mientras la pestaña esté abierta
+            }
+        }
+        return res;
+    }
+
+    async function cargarCola() {
+        const estado = document.getElementById('estadoCola');
+        try {
+            const res = await apiPersonal('/api/cola');
+            if (res.status === 401) {
+                estado.textContent = 'Acceso no autorizado: abre de nuevo esta pestaña e ingresa la clave del personal.';
+                return;
+            }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const { pacientes } = await res.json();
+
+            document.getElementById('statTotal').textContent = pacientes.length;
+            document.getElementById('statCriticos').textContent = pacientes.filter(p => p.nivel <= 2).length;
+            document.getElementById('statEstables').textContent = pacientes.filter(p => p.nivel >= 4).length;
+
+            const n1 = pacientes.filter(p => p.nivel === 1).length;
+            const alerta = document.getElementById('alertaCritica');
+            alerta.style.display = n1 ? 'block' : 'none';
+            alerta.textContent = n1 ? `⚠ ${n1} paciente(s) en Nivel 1 (Emergencia Vital) esperando atención inmediata` : '';
+
+            document.getElementById('tablaCola').innerHTML = pacientes.map(p => `
+                <tr class="${p.excede_tiempo ? 'vencido' : ''}">
+                    <td><strong>${esc(p.turno)}</strong></td>
+                    <td>${esc(p.hora)}<br><small style="color:#64748b">${esc(p.espera_min)} min${p.excede_tiempo ? ' ⚠ tiempo excedido' : ''}</small></td>
+                    <td>${esc(p.nombre)} (${esc(p.edad ?? '?')}a)</td>
+                    <td>${esc(p.sintomas)}${(p.alertas || []).length ? '<br><small style="color:#b91c1c">Alertas: ' + esc(p.alertas.join(', ')) + '</small>' : ''}</td>
+                    <td><span class="badge" style="background:${esc(p.clasificacion.hex)}">${esc(p.clasificacion.color)} (N${esc(p.nivel)})</span></td>
+                    <td>${esc(p.certeza || '—')}${p.confianza != null ? ' (' + esc(p.confianza) + '%)' : ''}${p.requiere_revision ? '<span class="chip">Revisar</span>' : ''}</td>
+                    <td><button class="btn-attend" onclick="atender(${Number(p.id)})">✓ Atender</button></td>
+                </tr>
+            `).join('');
+            estado.textContent = 'Actualizado a las ' + new Date().toLocaleTimeString('es-MX') + ' (se refresca cada 10 s)';
+        } catch (e) {
+            estado.textContent = 'No se pudo actualizar la cola. Reintentando...';
+        }
+    }
+
+    async function atender(id) {
+        try {
+            const res = await apiPersonal('/api/cola/' + id, { method: 'DELETE' });
+            if (!res.ok && res.status !== 404) alert('No se pudo marcar al paciente como atendido.');
+        } catch (e) {
+            alert('Sin conexión con el servidor.');
+        }
+        cargarCola();
+    }
+
+    setInterval(() => { if (vistaActual === 'enfermeria') cargarCola(); }, 10000);
+    if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+</script>
+</body>
+</html>
