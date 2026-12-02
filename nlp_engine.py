@@ -1,16 +1,6 @@
 """
 Motor de PLN para el triaje.
 
-Cambios principales respecto a la versión anterior:
-  * La negación ya no cuenta palabras vacías ("me", "el", "de"...), así que
-    "no me duele el pecho" sí niega "pecho".
-  * "no puedo respirar", "no responde", "no deja de sangrar" se tratan como
-    signos AFIRMATIVOS de alarma (antes se interpretaban como negados).
-  * "mas" ya no se descarta (antes "pastillas de más" perdía el "más").
-  * Se limpia cualquier signo de puntuación (antes "¿qué" o "pecho:" se perdían).
-  * Temperatura y dolor se extraen CON contexto (antes cualquier número valía).
-  * Las reglas de alarma viven en una tabla (ALARMAS) que el personal médico
-    puede revisar y ajustar sin tocar la lógica.
 """
 import re
 import unicodedata
