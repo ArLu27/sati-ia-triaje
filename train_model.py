@@ -1,8 +1,5 @@
 """
-Entrena el modelo de triaje a partir de dataset_sintomas.csv (columnas: sintomas, nivel).
-
-El CSV es ahora la ÚNICA fuente de datos: este script ya no lo sobrescribe.
-Para agregar ejemplos, edita el CSV (idealmente con ayuda de personal de salud).
+Entrena y valida el modelo de triaje a partir de dataset_sintomas.csv (columnas: sintomas, nivel).
 """
 import sys
 
